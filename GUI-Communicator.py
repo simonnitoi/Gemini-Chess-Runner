@@ -50,11 +50,19 @@ def uci_loop():
                     board.set_fen(fen_part)
 
         elif cmd == "go":
-            calc = Gemini.Call_Chess(board.fen())
+            calc = list(board.legal_moves)[0].uci()
+            if len(list(board.legal_moves)) > 1:
+                for t in ["MEDIUM","LOW"]:
+                    try:
+                        move = Gemini.Call_Chess(board.fen(),think=t)
+                        board.push_uci(move)
+                        board.pop()
+                        calc = move
+                        break
+                    except:
+                        pass
 
-            best_move = calc if calc else list(board.legal_moves)[0].uci()
-
-            print(f"bestmove {best_move}")
+            print(f"bestmove {calc}")
             sys.stdout.flush()
 
         elif cmd == "quit":

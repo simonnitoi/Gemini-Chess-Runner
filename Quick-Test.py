@@ -3,8 +3,6 @@ import chess.pgn
 import importlib
 Gemini = importlib.import_module("Gemini-API-Caller")
 
-api_key = None
-
 board = chess.Board()
 
 # << YOU PLAY IT >>
@@ -14,11 +12,31 @@ while True:
         break
 
 if (playerSide == "b") and (board.turn == chess.WHITE):
-    calc = Gemini.Call_Chess(board.fen())
+    calc = list(board.legal_moves)[0].uci()
+    if len(list(board.legal_moves)) > 1:
+        for t in ["MEDIUM","LOW"]:
+            try:
+                move = Gemini.Call_Chess(board.fen(),think=t)
+                board.push_uci(move)
+                board.pop()
+                calc = move
+                break
+            except:
+                pass
     board.push_uci(calc)
 
 if (playerSide == "w") and (board.turn == chess.BLACK):
-    calc = Gemini.Call_Chess(board.fen())
+    calc = list(board.legal_moves)[0].uci()
+    if len(list(board.legal_moves)) > 1:
+        for t in ["MEDIUM","LOW"]:
+            try:
+                move = Gemini.Call_Chess(board.fen(),think=t)
+                board.push_uci(move)
+                board.pop()
+                calc = move
+                break
+            except:
+                pass
     board.push_uci(calc)
 
 while not board.is_game_over():
@@ -33,17 +51,35 @@ while not board.is_game_over():
         except:
             playerMove = input("Error! Your Move -> ")
     if not board.is_game_over():
-        calc = Gemini.Call_Chess(board.fen())
+        calc = list(board.legal_moves)[0].uci()
+        if len(list(board.legal_moves)) > 1:
+            for t in ["MEDIUM","LOW"]:
+                try:
+                    move = Gemini.Call_Chess(board.fen(),think=t)
+                    board.push_uci(move)
+                    board.pop()
+                    calc = move
+                    break
+                except:
+                    pass
         board.push_uci(calc)
 
 
 
 # << IT PLAYS ITSELF >>
-# while not board.is_game_over():
-#     board.push_uci(Gemini.Call_Chess(board.fen()))
-#     if board.is_game_over():
-#         break
-#     board.push_uci(Gemini.Call_Chess(board.fen()))
+while not board.is_game_over():
+    calc = list(board.legal_moves)[0].uci()
+    if len(list(board.legal_moves)) > 1:
+        for t in ["MEDIUM","LOW"]:
+            try:
+                move = Gemini.Call_Chess(board.fen(),think=t)
+                board.push_uci(move)
+                board.pop()
+                calc = move
+                break
+            except:
+                pass
+    board.push_uci(calc)
 
 
 
