@@ -13,5 +13,6 @@ No need to painstakingly relay board positioning between chat and board, make Ge
 2. Install the `chess` library, `google-genai`, and `python-dotenv`.
 3. Create a `.env` file inside of the project folder containing your google gemini api key (GEMINI_API_KEY="asjfnsaknsa").
 4. Run `Quick-Test.py` to verify it works.
-5. Install Cute Chess or other compatible GUI. Point it to the `Pointer.bat` file.
-6. Gemini now plays chess!
+5. Specify your file paths in `Pointer.bat`.
+6. Install Cute Chess or other compatible GUI. Point it to the `Pointer.bat` file.
+7. Make Gemini play chess!
